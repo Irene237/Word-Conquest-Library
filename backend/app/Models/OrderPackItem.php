@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class OrderPackItem extends Model
+{
+    protected $fillable = ['order_id', 'book_pack_id', 'pack_name', 'unit_price', 'quantity', 'subtotal'];
+
+    protected function casts(): array
+    {
+        return ['unit_price' => 'decimal:2', 'subtotal' => 'decimal:2', 'quantity' => 'integer'];
+    }
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
+    }
+
+    public function pack(): BelongsTo
+    {
+        return $this->belongsTo(BookPack::class, 'book_pack_id');
+    }
+}

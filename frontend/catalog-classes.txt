@@ -1,0 +1,52 @@
+﻿<Link to="/" className="catalog-brand" aria-label="Word Conquest Library, accueil">
+<span className="catalog-brand-text">
+<div className="catalog-page">
+<header className="catalog-header">
+<form className="catalog-search" onSubmit={submitSearch}>
+<div className="catalog-header-actions">
+<button className="catalog-header-icon" type="button" aria-label="Notifications">
+<Link to="/panier" className="catalog-cart-button" aria-label="Ouvrir le panier">
+<Link to="/mon-compte" className="catalog-account-button" aria-label="Mon compte">
+<div className="catalog-layout">
+<aside className="catalog-sidebar">
+<div className="catalog-sidebar-heading">
+className={`catalog-category ${category === "" ? "active" : ""}`}
+<span className="category-symbol">&#8853;</span>
+<div className="catalog-category-list">
+className={`catalog-category ${category === item.slug ? "active" : ""}`}
+<span className="category-symbol">&#8853;</span>
+<form className="catalog-filter-panel" onSubmit={applyFilters}>
+<label className="catalog-stock-filter">
+<div className="catalog-sidebar-note">
+<main className="catalog-main">
+<div className="catalog-title-row">
+<span className="catalog-eyebrow">EXPLOREZ NOTRE COLLECTION</span>
+<label className="catalog-sort">
+<div className="catalog-results-bar">
+<div className="catalog-state">
+<LoaderCircle className="catalog-spinner" size={34} />
+<div className="catalog-state catalog-error">
+<div className="catalog-state">
+<div className="catalog-book-grid">
+<article className="catalog-book-card" key={book.id}>
+<Link to={`/livres/${book.slug}`} className="catalog-book-detail-link">
+<div className="catalog-cover-wrap">
+className={`catalog-favorite-button ${favoriteIds.includes(book.id) ? "active" : ""}`}
+className="catalog-book-cover"
+<div className="catalog-cover-placeholder">
+<div className="catalog-book-info">
+{book.category && <span className="catalog-book-category">{book.category.name}</span>}
+<Link to={`/livres/${book.slug}`} className="catalog-book-title-link">
+<p className="catalog-book-author">{book.author}</p>
+<strong className="catalog-book-price">{money.format(Number(book.selling_price))}</strong>
+className="catalog-add-button"
+<nav className="catalog-pagination" aria-label="Pagination du catalogue">
+{notice && <div className="catalog-toast"><Check size={17} /> {notice}</div>}
+<div className="catalog-drawer-backdrop" onClick={() => setCartOpen(false)}>
+<aside className="catalog-cart-drawer" onClick={event => event.stopPropagation()}>
+<div className="catalog-drawer-heading">
+<div className="catalog-empty-cart">
+<div className="catalog-cart-items">
+<div className="catalog-cart-item" key={`${book.id}-${index}`}>
+<div className="catalog-cart-total">
+<p className="catalog-cart-hint">La commande sera finalisée dans votre espace client.</p>

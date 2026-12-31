@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap");
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #24344a;
+  background: #fbfaf7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --green: #0159A0;
+  --green-dark: #003B70;
+  --mint: #e5f0fa;
+  --paper: #fbfaf7;
+  --muted: #7c827a;
+  --line: #e9e7df;
+  --serif: "Playfair Display", Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== THEMES DE L'APPLICATION ===== */
+
+:root {
+  --app-bg: #fbfaf7;
+  --app-text: #24344a;
+  --surface: #ffffff;
+  --text: #24344a;
+  --primary: #0159A0;
+  --primary-dark: #003B70;
+  --soft-bg: #e5f0fa;
+  --control-bg: #ffffff;
+}
+
+:root[data-theme="sombre"] {
+  --app-bg: #171d19;
+  --app-text: #edf2ee;
+  --surface: #232d27;
+  --text: #edf2ee;
+  --primary: #8fc5a2;
+  --primary-dark: #b1d9bd;
+  --soft-bg: #303e35;
+  --control-bg: #29352e;
+  --muted: #aab7ae;
+  --line: #39483f;
+  --green: #8fc5a2;
+  --green-dark: #b1d9bd;
+  --mint: #303e35;
+  --paper: #171d19;
+}
+
+:root[data-theme="vert"] {
+  --app-bg: #f0f6ef;
+  --app-text: #1d3a2a;
+  --surface: #ffffff;
+  --text: #1d3a2a;
+  --primary: #276749;
+  --primary-dark: #174b34;
+  --soft-bg: #dcebdd;
+  --control-bg: #ffffff;
+  --green: #276749;
+  --green-dark: #174b34;
+  --mint: #dcebdd;
+  --paper: #f0f6ef;
+}
+
+:root[data-theme="bleu"] {
+  --app-bg: #f1f5fb;
+  --app-text: #24344a;
+  --surface: #ffffff;
+  --text: #24344a;
+  --primary: #315b91;
+  --primary-dark: #203f6a;
+  --soft-bg: #e0eaf7;
+  --control-bg: #ffffff;
+  --green: #315b91;
+  --green-dark: #203f6a;
+  --mint: #e0eaf7;
+  --paper: #f1f5fb;
+}
+
+:root[data-theme="rose"] {
+  --app-bg: #fff3f6;
+  --app-text: #4b2937;
+  --surface: #ffffff;
+  --text: #4b2937;
+  --primary: #a64d70;
+  --primary-dark: #813653;
+  --soft-bg: #f8e1e9;
+  --control-bg: #ffffff;
+  --green: #a64d70;
+  --green-dark: #813653;
+  --mint: #f8e1e9;
+  --paper: #fff3f6;
+}
+
+html {
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--app-text);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}

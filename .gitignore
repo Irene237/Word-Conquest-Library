@@ -1,0 +1,54 @@
+# Secrets et configurations locales
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.local
+
+# Sauvegardes locales
+*.backup
+*.backup-*
+*.bak
+*.old
+
+# Laravel
+backend/vendor/
+backend/node_modules/
+backend/storage/*.key
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitignore
+
+# React / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+
+# IDE et système
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Journaux et exports sensibles
+*.log
+*.sql
+*.dump
+# Toutes les variantes de sauvegardes locales
+*.backup*
+*.bak*
+*.before-*
+*.corrupted-*
+
+# Fichiers de tests locaux
+backend/add-demo-book.php
+backend/csrf-test.txt
+
+*.before_*
